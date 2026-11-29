@@ -8,8 +8,9 @@ import { NotifyForm } from "./notify-form"
 import { Typewriter } from "./typewriter"
 
 const intro = [
-  "Redhorse is a cloud-first orchestration platform that runs fleets of AI coding agents in parallel, each in an isolated sandbox. Agents check their work in a real browser and return pull requests with tests, screenshots and logs, and teams can steer them from the CLI, web, desktop or our iOS app.",
-  "The problem: companies want to put coding agents to work, but an agent with access to code, secrets and tools is a new attack surface. A single prompt injection in an issue, README or web page can make an agent leak credentials or run commands nobody approved. At the core of Redhorse is a high-performance security runtime that mitigates data exfiltration and unauthorized tool invocation, enforcing security invariants through deterministic policy evaluation at the transport layer. It can run in the customer's own cloud.",
+  "Redhorse is a cloud-first orchestration platform that runs fleets of AI coding agents in parallel, each in an isolated sandbox.",
+  "The problem: companies want to put coding agents to work, but an agent with access to code, secrets and tools is a new attack surface.",
+  "At the core of Redhorse is a high-performance security runtime that mitigates data exfiltration and unauthorized tool invocation, enforcing security invariants through deterministic policy evaluation at the transport layer. It can run in the customer's own cloud.",
   "On top of the platform we are building Wrath, which runs cybersecurity and UI/UX audits against live systems using a defined set of checks, so teams catch vulnerabilities and usability issues before their users do.",
   "Fast, secure, and just better to work with.",
 ]
