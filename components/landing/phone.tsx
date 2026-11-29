@@ -17,8 +17,9 @@ export function Phone({ className }: { className?: string }) {
       aria-hidden="true"
       className={cn("mx-auto w-[14rem] select-none", className)}
     >
-      <div className="rounded-[2.6rem] bg-[oklch(0.16_0_0)] p-[7px]">
-        <div className="relative overflow-hidden rounded-[2.2rem] bg-white px-3.5 pt-3 pb-4">
+      {/* Fixed device size so the mock can never grow with text reflow; content is clipped to the screen */}
+      <div className="h-[29.5rem] rounded-[2.6rem] bg-[oklch(0.16_0_0)] p-[7px]">
+        <div className="relative flex h-full flex-col overflow-hidden rounded-[2.2rem] bg-white px-3.5 pt-3 pb-4">
           <div className="flex items-center justify-between px-2 font-mono text-[9px] text-foreground/70">
             <span>9:41</span>
             <span className="h-[18px] w-[72px] rounded-full bg-black" />
@@ -85,7 +86,7 @@ export function Phone({ className }: { className?: string }) {
             </div>
           </div>
 
-          <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-foreground/80" />
+          <div className="mx-auto mt-auto h-1 w-24 shrink-0 rounded-full bg-foreground/80" />
         </div>
       </div>
     </div>

@@ -291,9 +291,12 @@ export function Team() {
               title="Redhorse for iPhone"
               text="Start a task, steer it, approve sensitive steps and merge, from anywhere."
             />
-            {/* Whole phone, scaled with zoom so its layout box shrinks too */}
+            {/* Whole phone at 80%: a box reserves the scaled size (11.2 × 23.6rem) and the fixed-size
+                phone is scaled into it with a transform, which every browser handles the same way. */}
             <div className="mt-6 flex flex-1 items-center justify-center">
-              <Phone className="[zoom:0.8]" />
+              <div className="h-[23.6rem] w-[11.2rem]">
+                <Phone className="origin-top-left scale-[0.8]" />
+              </div>
             </div>
           </article>
         </div>

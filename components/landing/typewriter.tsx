@@ -33,25 +33,47 @@ function segment(text: string, marks: Record<string, string>): Segment[] {
   return out
 }
 
-/** The first `n` characters of a segmented paragraph, keeping marks on partly typed words. */
-function render(segments: Segment[], n = Infinity): ReactNode {
+/**
+ * A segmented paragraph with only the first `n` characters visible. The rest is still laid out
+ * (invisibly), so every line break is final from the first frame and typed words never jump
+ * between lines. `caret` is inserted at the split point.
+ */
+function render(
+  segments: Segment[],
+  n = Infinity,
+  caret?: ReactNode
+): ReactNode {
   let left = n
-  const nodes: ReactNode[] = []
+  const shown: ReactNode[] = []
+  const hidden: ReactNode[] = []
   for (const [i, s] of segments.entries()) {
-    if (left <= 0) break
-    const text = s.text.slice(0, left)
-    left -= text.length
-    nodes.push(
-      s.className ? (
-        <span key={i} className={s.className}>
-          {text}
-        </span>
-      ) : (
-        <Fragment key={i}>{text}</Fragment>
+    const head = s.text.slice(0, Math.max(0, left))
+    const tail = s.text.slice(head.length)
+    left -= head.length
+    if (head)
+      shown.push(
+        s.className ? (
+          <span key={i} className={s.className}>
+            {head}
+          </span>
+        ) : (
+          <Fragment key={i}>{head}</Fragment>
+        )
       )
-    )
+    if (tail)
+      hidden.push(
+        <span key={i} className={s.className}>
+          {tail}
+        </span>
+      )
   }
-  return nodes
+  return (
+    <>
+      {shown}
+      {caret}
+      {hidden.length > 0 && <span className="invisible">{hidden}</span>}
+    </>
+  )
 }
 
 /**
@@ -117,7 +139,6 @@ export function Typewriter({
         {paragraphs.map((p, i) => (
           <p key={p} className={paragraphClassName?.(i)}>
             {render(segmented[i])}
-            <Caret />
           </p>
         ))}
       </div>
@@ -127,8 +148,11 @@ export function Typewriter({
           const n = done || i < para ? Infinity : chars
           return (
             <p key={p} className={paragraphClassName?.(i)}>
-              {render(segmented[i], n)}
-              {i === caretAt && <Caret blink={done || !started} />}
+              {render(
+                segmented[i],
+                n,
+                i === caretAt && <Caret blink={done || !started} />
+              )}
             </p>
           )
         })}
@@ -137,15 +161,21 @@ export function Typewriter({
   )
 }
 
-/** Solid block caret; blinks while idle, stays solid while typing. */
+/**
+ * Solid block caret; blinks while idle, stays solid while typing. The block hangs off an empty
+ * plain inline anchor: zero width, and (unlike an inline-block, which CSS treats as a line-break
+ * opportunity) it never lets a half-typed word wrap at the caret.
+ */
 function Caret({ blink = false }: { blink?: boolean }) {
   return (
-    <span
-      data-loop
-      className={cn(
-        "ml-[0.08em] inline-block h-[1em] w-[0.55ch] translate-y-[0.12em] bg-brand",
-        blink && "animate-[caret-block_1.05s_steps(1)_infinite]"
-      )}
-    />
+    <span data-caret className="relative">
+      <span
+        data-loop
+        className={cn(
+          "absolute top-[0.12em] left-[0.08em] h-[1em] w-[0.55ch] bg-brand",
+          blink && "animate-[caret-block_1.05s_steps(1)_infinite]"
+        )}
+      />
+    </span>
   )
 }
