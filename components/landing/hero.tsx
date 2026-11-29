@@ -23,33 +23,28 @@ const marks = {
 const quietMiddle = (i: number) =>
   i === 0 || i === intro.length - 1 ? undefined : "text-foreground/55"
 
-/** A small label, the typed introduction as the main element, the signup, then a framed product screen. */
+/** The typed introduction as the main element, the signup, then a framed product screen. */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="pt-20 pb-16 lg:pb-20">
+    <section aria-labelledby="hero-title" className="pt-24 pb-16 lg:pt-32 lg:pb-20">
       <div className={container}>
         {/* Below lg the waitlist field moves above the long intro so it stays on the first screen */}
         <div className="mx-auto flex max-w-3xl flex-col">
-          <AnimatedGroup className="border-b border-foreground/10 pb-4">
-            <h1
-              id="hero-title"
-              className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase"
-            >
-              Redhorse
-            </h1>
-          </AnimatedGroup>
+          <h1 id="hero-title" className="sr-only">
+            Redhorse
+          </h1>
 
           <Typewriter
             paragraphs={intro}
             marks={marks}
             paragraphClassName={quietMiddle}
             startDelay={0.25}
-            className="mt-6 font-display text-base leading-[1.5] font-medium tracking-[-0.01em] text-pretty text-foreground max-lg:order-3 sm:text-lg lg:mt-7 lg:text-[1.1875rem] lg:leading-[1.5]"
+            className="font-display text-base leading-[1.5] font-medium tracking-[-0.01em] text-pretty text-foreground max-lg:order-3 max-lg:mt-6 sm:text-lg lg:text-[1.1875rem] lg:leading-[1.5]"
           />
 
           <AnimatedGroup
             delay={0.3}
-            className="mt-6 max-lg:order-2 lg:mt-7 lg:border-t lg:border-foreground/10 lg:pt-5"
+            className="max-lg:order-2 lg:mt-7 lg:border-t lg:border-foreground/10 lg:pt-5"
           >
             <div className="w-full max-w-md">
               <NotifyForm />

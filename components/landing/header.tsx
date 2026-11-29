@@ -9,10 +9,8 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useAccess } from "./access"
 
-// One uniform list, in page order. The wordmark already says "redhorse", so the menu names what's inside.
+// One uniform list, in page order. The wordmark scrolls back to the top.
 const menu = [
-  { href: "#redhorse", label: "Agents" },
-  { href: "#ios", label: "iOS" },
   { href: "#runtime", label: "Runtime" },
   { href: "#wrath", label: "Wrath" },
   { href: "#servers", label: "Deployment" },
@@ -75,7 +73,13 @@ export function Header() {
         >
           <Link
             href="/"
-            onClick={() => setOpen(false)}
+            onClick={(e) => {
+              // Already on the page: scroll to the top and drop any #section from the URL.
+              e.preventDefault()
+              setOpen(false)
+              window.scrollTo({ top: 0 })
+              history.replaceState(null, "", "/")
+            }}
             className="rounded-md py-1.5 font-pixel text-[21px] leading-none tracking-normal text-red focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             redhorse
