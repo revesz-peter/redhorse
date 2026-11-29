@@ -1,0 +1,87 @@
+"use client"
+
+import { useActionState } from "react"
+import { ArrowRightIcon, CheckIcon, LoaderCircleIcon } from "lucide-react"
+
+import { notifyMe, type NotifyState } from "@/app/actions"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
+import { glassClear, Holo } from "./glass"
+
+const initial: NotifyState = { status: "idle" }
+
+/** One-field waitlist signup. */
+export function NotifyForm({ className }: { className?: string }) {
+  const [state, action, pending] = useActionState(notifyMe, initial)
+
+  if (state.status === "success") {
+    return (
+      <p
+        role="status"
+        className={cn(
+          "relative flex h-12 items-center justify-center gap-2 rounded-xl px-4 text-sm",
+          glassClear,
+          className
+        )}
+      >
+        <Holo />
+        <CheckIcon
+          className="relative size-4 text-success"
+          aria-hidden="true"
+        />
+        <span className="relative">
+          You&apos;re on the waitlist. We&apos;ll write when it&apos;s your
+          turn.
+        </span>
+      </p>
+    )
+  }
+
+  return (
+    <form action={action} noValidate className={cn("w-full", className)}>
+      <div
+        className={cn(
+          "relative flex h-12 items-center gap-1.5 rounded-xl p-1.5 pl-4 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring/60",
+          glassClear
+        )}
+      >
+        <Holo />
+        <label htmlFor="notify-email" className="sr-only">
+          Email address
+        </label>
+        <Input
+          id="notify-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          placeholder="you@company.com"
+          aria-invalid={state.status === "error" || undefined}
+          aria-describedby={
+            state.status === "error" ? "notify-error" : undefined
+          }
+          className="relative h-full flex-1 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
+        />
+        <Button
+          type="submit"
+          disabled={pending}
+          className="relative h-full px-3.5"
+        >
+          {pending ? <LoaderCircleIcon className="animate-spin" /> : null}
+          Join the waitlist
+          {!pending && <ArrowRightIcon data-icon="inline-end" />}
+        </Button>
+      </div>
+      {state.status === "error" && (
+        <p
+          id="notify-error"
+          role="alert"
+          className="mt-2 text-left text-xs text-destructive"
+        >
+          {state.message}
+        </p>
+      )}
+    </form>
+  )
+}
