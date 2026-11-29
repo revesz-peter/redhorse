@@ -54,7 +54,7 @@ export function Header() {
         data-state={open ? "active" : undefined}
         style={{ borderRadius: pill ? 999 : 0 }}
         className={cn(
-          "relative mx-auto flex items-center justify-between",
+          "relative z-10 mx-auto flex items-center justify-between",
           pill
             ? "mt-4 h-12 max-w-3xl pr-1.5 pl-5"
             : "mt-0 h-18 max-w-7xl px-1 sm:px-4"
@@ -140,35 +140,39 @@ export function Header() {
         </motion.div>
       </motion.nav>
 
-      {/* Mobile menu: full screen, Dusk style */}
+      {/* Mobile menu: full screen from the very top, so the nav row (z-10 above it) sits on a solid
+          background instead of the page showing through */}
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 top-18 bottom-0 animate-in bg-background px-5 pt-4 pb-8 duration-200 fade-in-0 lg:hidden"
+          className="fixed inset-0 overflow-y-auto bg-background px-5 pt-22 pb-8 lg:hidden"
         >
-          <ul>
-            {menu.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 font-display text-4xl font-semibold tracking-[-0.035em] text-foreground"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <Button
-            size="lg"
-            className="mt-8 w-full"
-            onClick={() => {
-              setOpen(false)
-              openAccess()
-            }}
-          >
-            Join the waitlist
-          </Button>
+          {/* Solid background at once; only the contents fade in */}
+          <div className="animate-in duration-200 fade-in-0">
+            <ul>
+              {menu.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="block py-3 font-display text-4xl font-semibold tracking-[-0.035em] text-foreground"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <Button
+              size="lg"
+              className="mt-8 w-full"
+              onClick={() => {
+                setOpen(false)
+                openAccess()
+              }}
+            >
+              Join the waitlist
+            </Button>
+          </div>
         </div>
       )}
     </header>
