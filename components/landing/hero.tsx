@@ -8,10 +8,10 @@ import { NotifyForm } from "./notify-form"
 import { Typewriter } from "./typewriter"
 
 const intro = [
-  "Redhorse is a cloud-first orchestration platform that runs fleets of AI coding agents in parallel, each in an isolated sandbox.",
-  "The problem: companies want to put coding agents to work, but an agent with access to code, secrets and tools is a new attack surface.",
-  "At the core of Redhorse is a high-performance security runtime that mitigates data exfiltration and unauthorized tool invocation, enforcing security invariants through deterministic policy evaluation at the transport layer. It can run in the customer's own cloud.",
-  "On top of the platform we are building Wrath, which runs cybersecurity and UI/UX audits against live systems using a defined set of checks, so teams catch vulnerabilities and usability issues before their users do.",
+  "Redhorse is a cloud-first platform that runs fleets of AI coding agents in parallel, each in an isolated sandbox.",
+  "The problem: AI agents let small teams ship faster than ever, but no one checks what they ship, few can afford a security expert, and NIS2 and customer contracts now demand proof of security.",
+  "At its core is a high-performance security runtime that blocks data exfiltration and unauthorized tool calls through deterministic policy evaluation at the transport layer. It runs on your own servers.",
+  "On top of the platform, we are building Wrath, which audits live systems for security and UI/UX issues with a constantly improving set of checks, so teams catch vulnerabilities and usability issues before their users do.",
   "Fast, secure, and just better to work with.",
 ]
 
@@ -26,7 +26,10 @@ const quietMiddle = (i: number) =>
 /** The typed introduction as the main element, the signup, then a framed product screen. */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="pt-24 pb-16 lg:pt-32 lg:pb-20">
+    <section
+      aria-labelledby="hero-title"
+      className="pt-24 pb-16 lg:pt-32 lg:pb-20"
+    >
       <div className={container}>
         {/* Below lg the waitlist field moves above the long intro so it stays on the first screen */}
         <div className="mx-auto flex max-w-3xl flex-col">
