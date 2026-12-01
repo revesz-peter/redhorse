@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { useInView } from "motion/react"
 
 import { cn } from "@/lib/utils"
+import { panel } from "./glass"
 import { useStill } from "./use-still"
 
 type Result = "pass" | "high" | "medium"
@@ -83,10 +84,7 @@ export function WrathConsole({ className }: { className?: string }) {
   return (
     <figure
       ref={ref}
-      className={cn(
-        "relative overflow-hidden rounded-2xl bg-white ring-1 ring-foreground/10",
-        className
-      )}
+      className={cn(panel, "relative h-full overflow-hidden", className)}
     >
       <figcaption className="sr-only">
         Example Wrath run against a staging site: SQL injection, secret leaks,

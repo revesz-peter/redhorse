@@ -20,7 +20,7 @@ export function NotifyForm({ className }: { className?: string }) {
       <p
         role="status"
         className={cn(
-          "relative flex h-12 items-center justify-center gap-2 rounded-xl px-4 text-sm",
+          "relative flex h-12 items-center justify-center gap-2 rounded-full px-5 text-sm",
           glassClear,
           className
         )}
@@ -42,7 +42,7 @@ export function NotifyForm({ className }: { className?: string }) {
     <form action={action} noValidate className={cn("w-full", className)}>
       <div
         className={cn(
-          "relative flex h-12 items-center gap-1.5 rounded-xl p-1.5 pl-4 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring/60",
+          "relative flex h-12 items-center gap-1.5 rounded-full p-1.5 pl-5 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring/60",
           glassClear
         )}
       >
@@ -66,7 +66,7 @@ export function NotifyForm({ className }: { className?: string }) {
         <Button
           type="submit"
           disabled={pending}
-          className="relative h-full px-3.5"
+          className="relative h-full px-4"
         >
           {pending ? <LoaderCircleIcon className="animate-spin" /> : null}
           Join the waitlist

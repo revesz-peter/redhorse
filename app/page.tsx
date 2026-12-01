@@ -1,7 +1,5 @@
-import type { ReactNode } from "react"
-
 import { AccessProvider } from "@/components/landing/access"
-import { Marquee } from "@/components/landing/bits"
+import { TileGrid } from "@/components/landing/bits"
 import { CallToAction } from "@/components/landing/cta"
 import { Footer } from "@/components/landing/footer"
 import { container } from "@/components/landing/glass"
@@ -27,15 +25,6 @@ const integrations = [
   "iOS",
 ]
 
-/** Full-width hairline above each section, content in the shared container. */
-function Band({ children }: { children: ReactNode }) {
-  return (
-    <div className="border-t border-foreground/10">
-      <div className={container}>{children}</div>
-    </div>
-  )
-}
-
 // Server-rendered page. Only the header, hero, workflow, team and the waitlist dialog
 // hydrate on the client.
 export default function Page() {
@@ -51,31 +40,26 @@ export default function Page() {
         <Header />
         <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">
           <Hero />
-          <div className="border-y border-foreground/10 py-5">
-            <Marquee label="Works with" items={integrations} />
-          </div>
+          {/* Sections are separated by whitespace, not rules */}
           <div className={container}>
+            <section aria-labelledby="works-with" className="pb-10 md:pb-14">
+              <h2
+                id="works-with"
+                className="mb-5 text-center text-sm text-muted-foreground"
+              >
+                Works with the tools your team already uses
+              </h2>
+              <TileGrid label="Integrations" items={integrations} />
+            </section>
             <Workflow />
-          </div>
-          <Band>
             <Team />
-          </Band>
-          <Band>
             <Runtime />
-          </Band>
-          <Band>
             <Wrath />
-          </Band>
-          <Band>
             <Servers map={<WorldMap />} />
-          </Band>
-          <Band>
             <CallToAction />
-          </Band>
+          </div>
         </main>
-        <div className="border-t border-foreground/10">
-          <Footer />
-        </div>
+        <Footer />
       </div>
     </AccessProvider>
   )

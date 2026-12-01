@@ -3,15 +3,19 @@ import type { CSSProperties } from "react"
 import { cn } from "@/lib/utils"
 
 /** One container for header, content and footer so every edge lines up. */
-export const container = "mx-auto w-full max-w-7xl px-5 sm:px-8"
+export const container = "mx-auto w-full max-w-[1300px] px-5 md:px-8"
 
 // Surfaces as plain Tailwind classes so cn() can override shadcn's bg-card / ring defaults.
-/** Plain white panel: wrath, header, dialog. */
+/** Flat tile one step off the page, tiny radius, faint hairline: section cards. */
+export const tile = "rounded-[4px] bg-card ring-1 ring-foreground/[0.05]"
+/** A product window: lighter panel, 10px radius, hairline and a soft drop. */
+export const panel =
+  "rounded-[10px] bg-panel ring-1 ring-foreground/10 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-26px_rgb(0_0_0/0.3)]"
+/** Painted field that product windows float on. */
+export const field = "wallpaper rounded-[4px] p-3 sm:p-6 lg:p-10"
+/** Floating panel: header menu, dialog, sign-in. */
 export const glassClear =
-  "bg-white shadow-[0_1px_2px_oklch(0_0_0/0.04),0_24px_48px_-32px_oklch(0_0_0/0.18)]"
-/** Same panel with a slightly deeper shadow: redhorse highlights. */
-export const glassWarm =
-  "bg-white shadow-[0_1px_2px_oklch(0_0_0/0.05),0_30px_60px_-36px_oklch(0_0_0/0.25)]"
+  "bg-panel shadow-[0_1px_2px_rgb(0_0_0/0.04),0_24px_48px_-32px_rgb(0_0_0/0.25)]"
 
 /** Hairline rim. Parent needs `relative` and a radius. */
 export function Holo() {

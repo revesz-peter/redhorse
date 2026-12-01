@@ -96,7 +96,7 @@ export function Kicker({
   )
 }
 
-/** Two-tone heading: a black lead line, then a muted second line. */
+/** Two-tone heading in regular weight: an ink lead line, then a muted second line. */
 export function TwoTone({
   id,
   lead,
@@ -112,7 +112,7 @@ export function TwoTone({
     <h2
       id={id}
       className={cn(
-        "max-w-4xl reveal font-display text-4xl leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-foreground/40 sm:text-[2.75rem] lg:text-5xl",
+        "max-w-3xl reveal font-display text-[1.75rem] leading-[1.15] font-normal tracking-[-0.025em] text-balance text-foreground/45 sm:text-4xl sm:leading-[1.15]",
         className
       )}
     >
@@ -124,36 +124,18 @@ export function TwoTone({
   )
 }
 
-/** One auto-scrolling row. Duplicated for a seamless loop; still under reduced motion. */
-export function Marquee({ items, label }: { items: string[]; label: string }) {
-  const row = (hidden?: boolean) => (
-    <ul
-      aria-hidden={hidden || undefined}
-      className="flex shrink-0 items-center gap-10 pr-10"
-    >
+/** Logo-garden style row of flat tiles, one name per tile. */
+export function TileGrid({ items, label }: { items: string[]; label: string }) {
+  return (
+    <ul aria-label={label} className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
       {items.map((item) => (
         <li
           key={item}
-          className="font-mono text-sm whitespace-nowrap text-foreground/60"
+          className="flex h-16 items-center justify-center rounded-[4px] bg-card px-3 text-center font-mono text-sm text-foreground/70 ring-1 ring-foreground/[0.05] md:h-20"
         >
           {item}
         </li>
       ))}
     </ul>
-  )
-  return (
-    <div
-      aria-label={label}
-      role="region"
-      className="overflow-hidden mask-x-from-85% mask-x-to-100%"
-    >
-      <div
-        data-loop
-        className="flex w-max animate-[marquee_28s_linear_infinite] motion-reduce:animate-none"
-      >
-        {row()}
-        {row(true)}
-      </div>
-    </div>
   )
 }

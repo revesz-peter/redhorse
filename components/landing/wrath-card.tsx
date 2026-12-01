@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils"
-import { Diamond } from "./glass"
+import { Diamond, tile } from "./glass"
 
 const tech = [
   "live targets",
@@ -9,20 +9,15 @@ const tech = [
   "runs on Redhorse",
 ]
 
-/** Wrath in the page's own card style: white panel, hairline ring, mono chips. */
+/** Wrath in the page's own card style: flat tile, two-tone text, mono chips. */
 export function WrathCard({ className }: { className?: string }) {
   return (
-    <article
-      className={cn(
-        "flex flex-col rounded-2xl bg-white p-6 ring-1 ring-foreground/10 sm:p-8",
-        className
-      )}
-    >
-      <h3 className="flex items-center gap-2.5 text-lg font-medium">
+    <article className={cn(tile, "flex flex-col p-5 sm:p-7", className)}>
+      <h3 className="flex items-center gap-2.5 text-[1.0625rem] leading-snug tracking-[-0.005em] sm:text-lg">
         <Diamond tone="wrath" />
         Audits against live systems
       </h3>
-      <p className="mt-3 text-[15px] leading-relaxed text-pretty text-muted-foreground">
+      <p className="mt-1 text-[1.0625rem] leading-snug tracking-[-0.005em] text-pretty text-muted-foreground sm:text-lg">
         Cybersecurity and UI/UX checks, a defined set that runs the same way
         every time, as agents in isolated sandboxes on Redhorse, so
         vulnerabilities and usability issues surface before users find them, and

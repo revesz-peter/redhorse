@@ -2,12 +2,13 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { motion } from "motion/react"
 import { XIcon } from "lucide-react"
 
+import { ThemeToggle } from "@/components/theme"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useAccess } from "./access"
+import { container } from "./glass"
 
 // One uniform list, in page order. The wordmark scrolls back to the top.
 const menu = [
@@ -17,8 +18,8 @@ const menu = [
 ]
 
 /**
- * Dusk hero-9 header, adapted: a clean full-width bar at the top that gathers into a centred pill on scroll
- * (a layout/FLIP animation, so only transform and opacity animate), plus Dusk's full-screen mobile menu.
+ * Flat sticky bar in the page colour: wordmark left, links centred, theme toggle and the waitlist
+ * pill right. A hairline appears once the page scrolls under it. Full-screen menu on small screens.
  */
 export function Header() {
   const openAccess = useAccess()
@@ -26,13 +27,13 @@ export function Header() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  // Lock page scroll while the mobile menu is open (Dusk behaviour); Escape closes it.
+  // Lock page scroll while the mobile menu is open; Escape closes it.
   useEffect(() => {
     document.documentElement.classList.toggle("overflow-hidden", open)
     if (!open) return
@@ -44,68 +45,54 @@ export function Header() {
     }
   }, [open])
 
-  const pill = scrolled && !open
-
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-4">
-      <motion.nav
-        layout
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b bg-background transition-colors duration-200",
+        scrolled || open ? "border-foreground/10" : "border-transparent"
+      )}
+    >
+      <nav
         aria-label="Main"
         data-state={open ? "active" : undefined}
-        style={{ borderRadius: pill ? 999 : 0 }}
         className={cn(
-          "relative z-10 mx-auto flex items-center justify-between",
-          pill
-            ? "mt-4 h-12 max-w-3xl pr-1.5 pl-5"
-            : "mt-0 h-18 max-w-7xl px-1 sm:px-4"
+          container,
+          "relative flex h-14 items-center justify-between"
         )}
       >
-        <motion.span
-          aria-hidden="true"
-          initial={false}
-          animate={{ opacity: pill ? 1 : 0 }}
-          className="absolute inset-0 rounded-[inherit] bg-white/95 shadow-[0_12px_30px_-16px_oklch(0_0_0/0.25)] ring-1 ring-foreground/10"
-        />
-
-        <motion.div
-          layout="position"
-          className="relative flex items-center gap-10"
+        <Link
+          href="/"
+          onClick={(e) => {
+            // Already on the page: scroll to the top and drop any #section from the URL.
+            e.preventDefault()
+            setOpen(false)
+            window.scrollTo({ top: 0 })
+            history.replaceState(null, "", "/")
+          }}
+          className="rounded-md py-1.5 font-pixel text-[21px] leading-none tracking-normal text-red focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
-          <Link
-            href="/"
-            onClick={(e) => {
-              // Already on the page: scroll to the top and drop any #section from the URL.
-              e.preventDefault()
-              setOpen(false)
-              window.scrollTo({ top: 0 })
-              history.replaceState(null, "", "/")
-            }}
-            className="rounded-md py-1.5 font-pixel text-[21px] leading-none tracking-normal text-red focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-          >
-            redhorse
-          </Link>
-          <ul className="hidden items-center gap-2 text-sm lg:flex">
-            {menu.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  className="block rounded-full px-2.5 py-1.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
+          redhorse
+        </Link>
 
-        <motion.div
-          layout="position"
-          className="relative flex items-center gap-2"
-        >
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 text-sm lg:flex">
+          {menu.map((item) => (
+            <li key={item.label}>
+              <a
+                href={item.href}
+                className="block rounded-full px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-1.5">
+          <ThemeToggle />
           <Button
             size="sm"
             onClick={() => openAccess()}
-            className="max-sm:hidden"
+            className="ml-1 max-sm:hidden"
           >
             Join the waitlist
           </Button>
@@ -137,15 +124,14 @@ export function Header() {
               )}
             />
           </button>
-        </motion.div>
-      </motion.nav>
+        </div>
+      </nav>
 
-      {/* Mobile menu: full screen from the very top, so the nav row (z-10 above it) sits on a solid
-          background instead of the page showing through */}
+      {/* Mobile menu: fills the screen below the bar on a solid background */}
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 overflow-y-auto bg-background px-5 pt-22 pb-8 lg:hidden"
+          className="fixed inset-x-0 top-14 bottom-0 overflow-y-auto bg-background px-5 pt-6 pb-8 lg:hidden"
         >
           {/* Solid background at once; only the contents fade in */}
           <div className="animate-in duration-200 fade-in-0">
@@ -155,7 +141,7 @@ export function Header() {
                   <a
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block py-3 font-display text-4xl font-semibold tracking-[-0.035em] text-foreground"
+                    className="block py-3 font-display text-4xl font-normal tracking-[-0.03em] text-foreground"
                   >
                     {item.label}
                   </a>

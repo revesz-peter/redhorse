@@ -58,7 +58,7 @@ export default function SignInPage() {
         <Holo />
         <div className="relative">
           <p className="font-mono text-[15px] tracking-tight">redhorse</p>
-          <h1 className="mt-4 font-display text-4xl leading-none font-semibold tracking-[-0.035em]">
+          <h1 className="mt-4 font-display text-4xl leading-none font-normal tracking-[-0.03em]">
             {mode === "in" ? "Sign in" : "Create an account"}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">

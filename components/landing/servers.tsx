@@ -3,6 +3,8 @@ import { ArrowRightIcon, CheckIcon, CloudIcon, ServerIcon } from "lucide-react"
 
 import { AccessButton } from "./access"
 import { Kicker, TwoTone } from "./bits"
+import { panel, tile } from "./glass"
+import { cn } from "@/lib/utils"
 
 const options = [
   {
@@ -23,7 +25,7 @@ export function Servers({ map }: { map: ReactNode }) {
     <section
       id="servers"
       aria-labelledby="servers-title"
-      className="scroll-mt-24 py-16 md:py-20"
+      className="scroll-mt-20 py-12 md:py-16"
     >
       <Kicker>Deployment</Kicker>
       <TwoTone
@@ -33,18 +35,22 @@ export function Servers({ map }: { map: ReactNode }) {
         rest="or on a server of your own."
       />
 
-      <div className="mt-10 grid reveal overflow-hidden rounded-2xl bg-white ring-1 ring-foreground/10 md:mt-14 lg:grid-cols-2">
+      <div
+        className={cn(
+          tile,
+          "mt-8 grid reveal grid-cols-1 overflow-hidden md:mt-10 lg:grid-cols-2"
+        )}
+      >
         <div className="flex flex-col justify-between gap-8 p-6 sm:p-10 lg:p-12">
           <ul className="grid gap-5">
             {options.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-3">
                 <Icon
-                  className="mt-0.5 size-4 shrink-0 text-brand"
+                  className="mt-1 size-4 shrink-0 text-red"
                   aria-hidden="true"
                 />
-                <p className="text-[15px] leading-relaxed text-foreground/75">
-                  <span className="font-medium text-foreground">{title}</span>{" "}
-                  {text}
+                <p className="text-[1.0625rem] leading-snug tracking-[-0.005em] text-muted-foreground sm:text-lg">
+                  <span className="text-foreground">{title}</span> {text}
                 </p>
               </li>
             ))}
@@ -74,13 +80,13 @@ export function Servers({ map }: { map: ReactNode }) {
                 data-loop
                 className="absolute inset-0 animate-ping rounded-full bg-foreground/25 [animation-duration:2.4s]"
               />
-              <span className="relative block size-3 rounded-full bg-foreground shadow-[0_2px_8px_oklch(0_0_0/0.3)] ring-[3px] ring-white" />
-              <span className="absolute top-1/2 left-full ml-2 -translate-y-1/2 rounded-full bg-white px-2 py-0.5 font-mono text-[10px] whitespace-nowrap text-foreground shadow-[0_4px_12px_-4px_oklch(0_0_0/0.25)] ring-1 ring-foreground/10">
+              <span className="relative block size-3 rounded-full bg-foreground shadow-[0_2px_8px_rgb(0_0_0/0.3)] ring-[3px] ring-card" />
+              <span className="absolute top-1/2 left-full ml-2 -translate-y-1/2 rounded-full bg-panel px-2 py-0.5 font-mono text-[10px] whitespace-nowrap text-foreground shadow-[0_4px_12px_-4px_rgb(0_0_0/0.25)] ring-1 ring-foreground/10">
                 Budapest
               </span>
             </span>
           </div>
-          <div className="relative mx-auto w-full max-w-72 rounded-xl bg-white p-4 shadow-[0_20px_40px_-24px_oklch(0_0_0/0.3)] ring-1 ring-foreground/10">
+          <div className={cn(panel, "relative mx-auto w-full max-w-72 p-4")}>
             <p className="text-[13px] font-medium">Rent a server</p>
             <dl className="mt-3 space-y-2 font-mono text-xs">
               <div className="flex justify-between gap-3">

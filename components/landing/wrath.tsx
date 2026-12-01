@@ -2,6 +2,7 @@ import { CheckIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Kicker, TwoTone } from "./bits"
+import { field, tile } from "./glass"
 import { WrathCard } from "./wrath-card"
 import { WrathConsole } from "./wrath-console"
 
@@ -17,7 +18,7 @@ export function Wrath() {
     <section
       id="wrath"
       aria-labelledby="wrath-title"
-      className="scroll-mt-24 py-16 md:py-20"
+      className="scroll-mt-20 py-12 md:py-16"
     >
       <Kicker>Wrath</Kicker>
       <TwoTone
@@ -27,23 +28,30 @@ export function Wrath() {
         rest="The way a real hacker would."
       />
 
-      <div className="mt-10 grid reveal gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-stretch lg:gap-8">
+      <div className="mt-8 grid reveal grid-cols-1 gap-3 md:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-stretch">
         <WrathCard />
-        <WrathConsole />
+        <div className={cn(field, "lg:p-8")}>
+          <WrathConsole />
+        </div>
       </div>
 
       {/* A regression, caught */}
-      <div className="mt-6 grid reveal gap-6 rounded-2xl bg-white p-6 ring-1 ring-foreground/10 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:items-center md:gap-10">
+      <div
+        className={cn(
+          tile,
+          "mt-3 grid reveal grid-cols-1 gap-6 p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:items-center md:gap-10"
+        )}
+      >
         <div>
-          <h3 className="text-lg font-medium">
+          <h3 className="text-[1.0625rem] leading-snug tracking-[-0.005em] sm:text-lg">
             Every run is diffed against the last
           </h3>
-          <p className="mt-1 max-w-sm text-sm leading-relaxed text-pretty text-muted-foreground">
+          <p className="max-w-sm text-[1.0625rem] leading-snug tracking-[-0.005em] text-pretty text-muted-foreground sm:text-lg">
             A regression is caught on deploy: a check that breaks is flagged the
             moment it does.
           </p>
         </div>
-        <div className="rounded-xl bg-foreground/[0.025] p-4 ring-1 ring-foreground/8">
+        <div className="rounded-[10px] bg-panel p-4 ring-1 ring-foreground/8">
           <p className="font-mono text-[13px]">authz.idor</p>
           <p className="mt-0.5 text-xs text-muted-foreground">
             Cross-user access to /api/users

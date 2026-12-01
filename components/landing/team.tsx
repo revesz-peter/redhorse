@@ -6,10 +6,16 @@ import { GitPullRequestIcon, HashIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Kicker, TwoTone } from "./bits"
+import { tile } from "./glass"
 import { Phone } from "./phone"
 
-const card =
-  "reveal relative flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white p-6 ring-1 ring-foreground/10 sm:p-7"
+const card = cn(
+  tile,
+  "relative flex min-w-0 reveal flex-col overflow-hidden p-5 sm:p-7"
+)
+
+/** Product surface inside a tile: lighter, rounded like a window, no drop. */
+const inset = "rounded-[10px] bg-panel ring-1 ring-foreground/8"
 
 const list: Variants = {
   hidden: {},
@@ -88,11 +94,9 @@ function Msg({
 
 function CardHead({ title, text }: { title: string; text: string }) {
   return (
-    <div className="relative">
-      <h3 className="text-lg font-medium">{title}</h3>
-      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-        {text}
-      </p>
+    <div className="relative text-[1.0625rem] leading-snug tracking-[-0.005em] text-pretty sm:text-lg sm:leading-snug">
+      <h3 className="text-foreground">{title}</h3>
+      <p className="text-muted-foreground">{text}</p>
     </div>
   )
 }
@@ -145,7 +149,11 @@ const dot = {
 
 export function Team() {
   return (
-    <section aria-labelledby="team-title" className="py-16 md:py-20">
+    <section
+      id="teams"
+      aria-labelledby="team-title"
+      className="scroll-mt-20 py-12 md:py-16"
+    >
       <Kicker>Teams</Kicker>
       <TwoTone
         id="team-title"
@@ -155,17 +163,14 @@ export function Team() {
       />
 
       <LazyMotion features={domAnimation}>
-        <div className="mt-10 grid gap-3 md:mt-14 lg:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-3 md:mt-10 lg:grid-cols-2">
           {/* Slack mention */}
           <article className={card}>
             <CardHead
               title="Starts from a Slack mention"
               text="Mention @redhorse in a thread. It reads the conversation, does the work and replies with the pull request."
             />
-            <div
-              aria-hidden="true"
-              className="mt-6 rounded-xl bg-foreground/[0.025] p-4 ring-1 ring-foreground/8"
-            >
+            <div aria-hidden="true" className={cn(inset, "mt-6 p-4")}>
               <p className="flex items-center gap-1 font-mono text-xs text-muted-foreground">
                 <HashIcon className="size-3" /> eng-bugs
               </p>
@@ -182,7 +187,7 @@ export function Team() {
                 <Msg who="redhorse" time="09:41" bot>
                   Fixed: a retry ran after a successful send. Added a test that
                   it sends once.
-                  <span className="mt-2 flex items-center gap-2 rounded-lg bg-white px-3 py-2 ring-1 ring-foreground/10">
+                  <span className="mt-2 flex items-center gap-2 rounded-lg bg-background px-3 py-2 ring-1 ring-foreground/10">
                     <GitPullRequestIcon className="size-4 text-success" />
                     <span className="min-w-0 flex-1 truncate text-foreground">
                       Send password reset once
@@ -202,10 +207,7 @@ export function Team() {
               title="Steer it together"
               text="Everyone sees the same thread live, and anyone can steer the agent mid-run."
             />
-            <div
-              aria-hidden="true"
-              className="mt-6 rounded-xl bg-foreground/[0.025] p-4 ring-1 ring-foreground/8"
-            >
+            <div aria-hidden="true" className={cn(inset, "mt-6 p-4")}>
               <p className="flex items-center justify-between font-mono text-xs text-muted-foreground">
                 <span>Speed up the search rebuild</span>
                 <span>3 here</span>
@@ -249,7 +251,7 @@ export function Team() {
             />
             <div
               aria-hidden="true"
-              className="mt-6 overflow-hidden rounded-xl bg-foreground/[0.025] ring-1 ring-foreground/8"
+              className={cn(inset, "mt-6 overflow-hidden")}
             >
               <p className="flex items-center justify-between border-b border-foreground/8 px-4 py-2.5 font-mono text-xs text-muted-foreground">
                 <span>Threads</span>
@@ -286,7 +288,7 @@ export function Team() {
           </article>
 
           {/* iPhone */}
-          <article id="ios" className={cn(card, "scroll-mt-24")}>
+          <article id="ios" className={cn(card, "scroll-mt-20")}>
             <CardHead
               title="Redhorse for iPhone"
               text="Start a task, steer it, approve sensitive steps and merge, from anywhere."

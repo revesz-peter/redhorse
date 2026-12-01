@@ -11,6 +11,7 @@
   --font-mono: var(--font-mono);
   --font-pixel: var(--font-pixel);
   --color-brand: var(--brand);
+  --color-panel: var(--panel);
   --color-success: var(--success);
   --color-red: var(--red);
   --color-ring: var(--ring);
@@ -40,34 +41,56 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Light only: near-white paper, black ink and black accents. Green for success;
-   deep red only for the wordmark and denied/blocked states. */
+/* Cursor-inspired warm neutrals: paper and ink with a faint olive cast, flat tiles one step off the
+   page, lighter product windows. Redhorse red stays the accent; green marks success.
+   Light is the server default; an inline script in app/layout.tsx adds .dark before first paint. */
 :root {
   color-scheme: light;
   --radius: 0.625rem;
 
-  --background: oklch(0.988 0 0);
-  --foreground: oklch(0.16 0 0);
-  --card: oklch(1 0 0);
+  --background: #f7f7f4;
+  --foreground: #26251e;
+  --card: #f2f1ed;
   --card-foreground: var(--foreground);
-  --popover: oklch(1 0 0);
+  /* Product windows: brighter than the page in light, lifted off it in dark */
+  --panel: #fcfcfa;
+  --popover: var(--panel);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.16 0 0);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.955 0 0);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: #e6e5e0;
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.955 0 0);
-  --muted-foreground: oklch(0.46 0 0);
-  --accent: oklch(0.95 0 0);
+  --muted: #ebeae5;
+  --muted-foreground: #6b6a63;
+  --accent: #ebeae5;
   --accent-foreground: var(--foreground);
   --destructive: var(--red);
-  --border: oklch(0.16 0 0 / 0.1);
-  --input: oklch(0.16 0 0 / 0.16);
-  --ring: oklch(0.16 0 0 / 0.35);
+  --border: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --input: color-mix(in oklab, var(--foreground) 16%, transparent);
+  --ring: color-mix(in oklab, var(--foreground) 35%, transparent);
 
-  --brand: oklch(0.16 0 0);
-  --red: oklch(0.45 0.17 25);
-  --success: oklch(0.56 0.15 150);
+  --brand: var(--foreground);
+  --red: oklch(0.47 0.17 25);
+  --success: #1f8a65;
+  /* Second hue in the painted field behind product windows */
+  --field-warm: oklch(0.82 0.08 65 / 0.45);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #14120b;
+  --foreground: #edecec;
+  --card: #1b1913;
+  --panel: #201e18;
+  --secondary: #2b2923;
+  --muted: #201e18;
+  --muted-foreground: #9a9893;
+  --accent: #26241e;
+
+  --red: oklch(0.66 0.19 25);
+  --success: oklch(0.72 0.14 160);
+  --field-warm: oklch(0.45 0.08 55 / 0.4);
 }
 
 @layer base {
@@ -82,18 +105,18 @@
     @apply bg-background text-foreground;
   }
   ::selection {
-    background: oklch(0.16 0 0 / 0.12);
+    background: color-mix(in oklab, var(--red) 22%, transparent);
   }
 }
 
 /* ---------- Surfaces ------------------------------------------------------
-   Panel classes live in components/landing/glass.tsx. Only transform and
+   Tile and window classes live in components/landing/glass.tsx. Only transform and
    opacity are animated. */
 
 /* Inset well for code and terminal output */
 @utility glass-well {
-  background: oklch(0.16 0 0 / 0.035);
-  box-shadow: inset 0 0 0 1px oklch(0.16 0 0 / 0.08);
+  background: color-mix(in oklab, var(--foreground) 3.5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent);
 }
 
 /* 1px rim: faint ink */
@@ -105,9 +128,9 @@
   pointer-events: none;
   background: linear-gradient(
     150deg,
-    oklch(0.16 0 0 / 0.12),
-    oklch(0.16 0 0 / 0.06) 50%,
-    oklch(0.16 0 0 / 0.14)
+    color-mix(in oklab, var(--foreground) 12%, transparent),
+    color-mix(in oklab, var(--foreground) 6%, transparent) 50%,
+    color-mix(in oklab, var(--foreground) 14%, transparent)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -116,6 +139,23 @@
   mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
+}
+
+/* Painted field behind framed product windows, in place of a stock wallpaper: a red wash from the
+   top left, a warm ochre glow bottom right, over the secondary tone. Adapts to the theme. */
+@utility wallpaper {
+  background:
+    radial-gradient(
+      55% 75% at 8% 0%,
+      color-mix(in oklab, var(--red) 24%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      50% 70% at 96% 100%,
+      var(--field-warm),
+      transparent 72%
+    ),
+    var(--secondary);
 }
 
 /* Diamond before each product name. Animates `scale`, not `transform`, so it
@@ -158,13 +198,6 @@
   }
   to {
     transform: translateY(100%);
-  }
-}
-
-/* Integration marquee: two identical rows, shifted by one row width */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
   }
 }
 

@@ -10,8 +10,8 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Kicker } from "./bits"
-import { glassWarm, Holo } from "./glass"
+import { Kicker, TwoTone } from "./bits"
+import { field, panel } from "./glass"
 import { useStill } from "./use-still"
 
 const PROMPT = "Let users upload a profile photo."
@@ -130,16 +130,15 @@ export function Workflow() {
     <section
       id="redhorse"
       aria-labelledby="redhorse-title"
-      className="scroll-mt-24 py-16 md:py-20"
+      className="scroll-mt-20 py-12 md:py-16"
     >
       <Kicker>Agents</Kicker>
-      <h2
+      <TwoTone
         id="redhorse-title"
-        className="mt-5 max-w-4xl reveal font-display text-4xl leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-foreground/40 sm:text-[2.75rem] lg:text-5xl"
-      >
-        <span className="text-foreground">One prompt in.</span>{" "}
-        <br className="max-sm:hidden" />A green pull request out.
-      </h2>
+        className="mt-5"
+        lead="One prompt in."
+        rest="A green pull request out."
+      />
       <p className="sr-only">
         Example: a request to add profile photo uploads is split across sixteen
         agents working in parallel, and comes back as one pull request with
@@ -149,10 +148,13 @@ export function Workflow() {
       <div
         ref={ref}
         aria-hidden="true"
-        className="mt-10 grid reveal gap-3 md:mt-14 lg:grid-cols-[1fr_1.25fr_1fr]"
+        className={cn(
+          field,
+          "mt-8 grid reveal grid-cols-1 gap-3 md:mt-10 lg:grid-cols-[1fr_1.25fr_1fr]"
+        )}
       >
         {/* ---------- Input ---------- */}
-        <div className="grid content-start gap-3">
+        <div className="grid min-w-0 grid-cols-1 content-start gap-3">
           <Panel label="Input" title="The tools you already use">
             <ul className="flex flex-wrap gap-1.5">
               {TOOLS.map((t) => (
@@ -199,11 +201,10 @@ export function Workflow() {
         <div className="relative lg:min-h-[30rem]">
           <div
             className={cn(
-              "relative flex flex-col overflow-hidden rounded-2xl p-5 lg:absolute lg:inset-0",
-              glassWarm
+              "relative flex flex-col overflow-hidden p-5 lg:absolute lg:inset-0",
+              panel
             )}
           >
-            <Holo />
             <div className="relative flex min-h-0 flex-1 flex-col">
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <p className="text-[15px] font-medium">
@@ -280,7 +281,7 @@ export function Workflow() {
         </div>
 
         {/* ---------- Output ---------- */}
-        <div className="grid content-start gap-3">
+        <div className="grid min-w-0 grid-cols-1 content-start gap-3">
           <Panel label="Output" title="A green pull request">
             <div
               className={cn(
@@ -420,7 +421,7 @@ function Panel({
   children: React.ReactNode
 }) {
   return (
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-foreground/10">
+    <div className={cn(panel, "p-5")}>
       <p className="font-mono text-xs text-muted-foreground">
         <span className="text-foreground">{label}</span> · {title}
       </p>

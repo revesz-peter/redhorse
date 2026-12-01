@@ -37,7 +37,7 @@ export default async function AdminPage() {
           <p className="font-mono text-sm text-muted-foreground">
             Signed in as {session.user.email}
           </p>
-          <h1 className="mt-3 font-display text-4xl font-semibold tracking-[-0.035em]">
+          <h1 className="mt-3 font-display text-4xl font-normal tracking-[-0.03em]">
             Not on the admin list.
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -77,7 +77,7 @@ export default async function AdminPage() {
       <section aria-labelledby="requests" className="mt-10">
         <h1
           id="requests"
-          className="font-display text-3xl font-semibold tracking-[-0.035em]"
+          className="font-display text-3xl font-normal tracking-[-0.03em]"
         >
           Waitlist requests{" "}
           <span className="text-muted-foreground">({requests.rowCount})</span>
@@ -130,7 +130,7 @@ export default async function AdminPage() {
       <section aria-labelledby="launch" className="mt-12">
         <h2
           id="launch"
-          className="font-display text-3xl font-semibold tracking-[-0.035em]"
+          className="font-display text-3xl font-normal tracking-[-0.03em]"
         >
           Launch list{" "}
           <span className="text-muted-foreground">

@@ -3,7 +3,7 @@
 import { AnimatedGroup } from "@/components/motion-primitives/animated-group"
 import { cn } from "@/lib/utils"
 import { Dashboard } from "./dashboard"
-import { container } from "./glass"
+import { container, field, panel } from "./glass"
 import { NotifyForm } from "./notify-form"
 import { Typewriter } from "./typewriter"
 
@@ -23,16 +23,16 @@ const marks = {
 const quietMiddle = (i: number) =>
   i === 0 || i === intro.length - 1 ? undefined : "text-foreground/55"
 
-/** The typed introduction as the main element, the signup, then a framed product screen. */
+/** The typed introduction, left-aligned at reading width, the signup, then a product window on a painted field. */
 export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="pt-24 pb-16 lg:pt-32 lg:pb-20"
+      className="pt-12 pb-10 md:pt-20 md:pb-14"
     >
       <div className={container}>
         {/* Below lg the waitlist field moves above the long intro so it stays on the first screen */}
-        <div className="mx-auto flex max-w-3xl flex-col">
+        <div className="flex max-w-[46rem] flex-col">
           <h1 id="hero-title" className="sr-only">
             Redhorse
           </h1>
@@ -42,57 +42,39 @@ export function Hero() {
             marks={marks}
             paragraphClassName={quietMiddle}
             startDelay={0.25}
-            className="font-display text-base leading-[1.5] font-medium tracking-[-0.01em] text-pretty text-foreground max-lg:order-3 max-lg:mt-6 sm:text-lg lg:text-[1.1875rem] lg:leading-[1.5]"
+            className="font-display text-lg leading-[1.45] font-normal tracking-[-0.005em] text-pretty text-foreground max-lg:order-3 max-lg:mt-8 md:text-[1.375rem] md:leading-[1.36] md:tracking-[-0.01em]"
           />
 
-          <AnimatedGroup
-            delay={0.3}
-            className="max-lg:order-2 lg:mt-7 lg:border-t lg:border-foreground/10 lg:pt-5"
-          >
+          <AnimatedGroup delay={0.3} className="max-lg:order-2 lg:mt-9">
             <div className="w-full max-w-md">
               <NotifyForm />
             </div>
           </AnimatedGroup>
         </div>
 
-        {/* The screen: a framed window over a soft field instead of a stock photo */}
+        {/* The screen: a framed window floating on a painted field instead of a stock wallpaper */}
         <AnimatedGroup delay={0.4} className="mt-12 lg:mt-16">
-          <figure className="relative overflow-hidden rounded-3xl px-3 pt-3 max-lg:-mx-2 md:px-6 md:pt-6 lg:px-8 lg:pt-8">
+          <figure className={cn(field, "relative max-sm:-mx-2 lg:p-14")}>
             <figcaption className="sr-only">
               Product preview: a Redhorse thread with six agents working in
               parallel, one waiting for approval.
             </figcaption>
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 rounded-3xl"
-              style={{
-                background:
-                  "radial-gradient(70% 90% at 15% 0%, oklch(0.45 0.17 25 / 0.14), transparent 70%), oklch(0.955 0 0)",
-              }}
-            />
-            <div
-              className={cn(
-                "relative z-10 rounded-t-2xl bg-white p-1.5 shadow-[0_30px_60px_-30px_oklch(0_0_0/0.25)] ring-1 ring-foreground/10",
-                "before:pointer-events-none before:absolute before:-inset-px before:z-10 before:size-56 before:rounded-tl-2xl before:border-t before:border-l before:border-foreground/15 before:mask-radial-[100%_60%] before:mask-radial-from-65% before:mask-radial-at-top-left"
-              )}
-            >
+            <div className={cn(panel, "relative overflow-hidden")}>
               <div
                 aria-hidden="true"
-                className="flex items-center gap-1.5 px-3 py-2"
+                className="relative flex h-8 items-center gap-1.5 border-b border-foreground/10 px-3"
               >
                 <span className="size-2 rounded-full bg-foreground/15" />
                 <span className="size-2 rounded-full bg-foreground/15" />
                 <span className="size-2 rounded-full bg-foreground/15" />
-                <span className="mx-auto font-mono text-[11px] text-muted-foreground">
+                <span className="absolute left-1/2 -translate-x-1/2 truncate font-mono text-[11px] text-muted-foreground max-sm:hidden">
                   your-team.redhorse.sh
                 </span>
-                <span className="rounded-full bg-foreground/8 px-2 py-0.5 font-mono text-[10px] text-foreground/70 ring-1 ring-foreground/10">
+                <span className="ml-auto rounded-full bg-foreground/8 px-2 py-0.5 font-mono text-[10px] text-foreground/70 ring-1 ring-foreground/10">
                   Product preview
                 </span>
               </div>
-              <div className="rounded-t-xl bg-white ring-1 ring-foreground/8">
-                <Dashboard />
-              </div>
+              <Dashboard />
             </div>
           </figure>
         </AnimatedGroup>

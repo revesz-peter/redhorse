@@ -11,6 +11,7 @@ import {
 
 import { cn } from "@/lib/utils"
 import { Kicker, TwoTone } from "./bits"
+import { field, panel, tile } from "./glass"
 import { useStill } from "./use-still"
 
 type Verdict = "allow" | "hold" | "deny"
@@ -31,9 +32,9 @@ const EVERY_MS = 1500
 const AT = { wireIn: 0.22, gate: 0.6, wireOut: 0.78, result: 1.02 }
 
 const points = [
-  ["Transport-layer interposition", "between the agent and every tool"],
-  ["Deterministic policy", "fixed rules, no LLM in the loop"],
-  ["Strictly framed execution", "tool, arguments and destination checked"],
+  ["Transport-layer interposition", "Between the agent and every tool."],
+  ["Deterministic policy", "Fixed rules, no LLM in the loop."],
+  ["Strictly framed execution", "Tool, arguments and destination checked."],
 ]
 
 const chip: Record<Verdict, string> = {
@@ -82,115 +83,132 @@ export function Runtime() {
     <section
       id="runtime"
       aria-labelledby="runtime-title"
-      className="scroll-mt-24 py-16 md:py-20"
+      className="scroll-mt-20 py-12 md:py-16"
     >
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-14">
-        <div>
-          <Kicker>Security runtime</Kicker>
-          <TwoTone
-            id="runtime-title"
-            className="mt-5"
-            lead="Every call goes through the gate."
-            rest="Only allowed ones get out."
-          />
-          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-pretty text-muted-foreground">
+      <Kicker>Security runtime</Kicker>
+      <TwoTone
+        id="runtime-title"
+        className="mt-5"
+        lead="Every call goes through the gate."
+        rest="Only allowed ones get out."
+      />
+
+      {/* Feature card: the explanation on the left, the gate as a product window on the right */}
+      <div
+        className={cn(
+          tile,
+          "mt-8 grid reveal grid-cols-1 gap-6 p-4 sm:p-6 md:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-center lg:gap-10"
+        )}
+      >
+        <div className="lg:px-2">
+          <p className="max-w-md text-[1.0625rem] leading-snug tracking-[-0.005em] text-pretty text-muted-foreground sm:text-lg sm:leading-snug">
             The runtime sits at the transport layer between the agent and its
             tools and network. A prompt injection can fool the agent, but it
             can&apos;t talk its way past fixed rules: secrets stay in, and
             unapproved tools never run.
           </p>
-          <ul className="mt-8 divide-y divide-foreground/10 border-y border-foreground/10">
-            {points.map(([title, text]) => (
+          {/* Every row the same shape: index, then a title over its one-line explanation */}
+          <ol className="mt-8 max-w-md divide-y divide-foreground/10 border-t border-foreground/10">
+            {points.map(([title, text], i) => (
               <li
                 key={title}
-                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-3"
+                className="grid grid-cols-[2rem_minmax(0,1fr)] py-3.5"
               >
-                <span className="text-sm font-medium">{title}</span>
-                <span className="font-mono text-xs text-muted-foreground">
-                  {text}
+                <span className="pt-0.5 font-mono text-xs text-red">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span>
+                  <span className="block text-[15px] leading-snug text-foreground">
+                    {title}
+                  </span>
+                  <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">
+                    {text}
+                  </span>
                 </span>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
 
-        <figure
-          ref={ref}
-          className="relative reveal overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-foreground/10 sm:p-6"
-        >
-          <figcaption className="sr-only">
-            Example: reading a file, running tests and installing a package are
-            allowed; making a storage bucket public is held for approval;
-            sending a secret to pastebin and force-pushing to main are denied.
-          </figcaption>
-          <LazyMotion features={domAnimation}>
-            <div aria-hidden="true">
-              <div
-                className={cn(
-                  "grid items-center border-b border-foreground/10 pb-3 font-mono text-[11px] text-muted-foreground sm:text-xs",
-                  cols
-                )}
-              >
-                <span className="pr-3 text-right">agent</span>
-                <span className="relative justify-self-center">
-                  <span className="relative z-10 flex items-center gap-1.5 rounded-full bg-foreground px-2.5 py-1 text-background">
+        <div className={cn(field, "lg:p-8")}>
+          <figure
+            ref={ref}
+            className={cn(panel, "relative overflow-hidden p-4 sm:p-6")}
+          >
+            <figcaption className="sr-only">
+              Example: reading a file, running tests and installing a package
+              are allowed; making a storage bucket public is held for approval;
+              sending a secret to pastebin and force-pushing to main are denied.
+            </figcaption>
+            <LazyMotion features={domAnimation}>
+              <div aria-hidden="true">
+                <div
+                  className={cn(
+                    "grid items-center border-b border-foreground/10 pb-3 font-mono text-[11px] text-muted-foreground sm:text-xs",
+                    cols
+                  )}
+                >
+                  <span className="pr-3 text-right">agent</span>
+                  <span className="relative justify-self-center">
+                    <span className="relative z-10 flex items-center gap-1.5 rounded-full bg-foreground px-2.5 py-1 text-background">
+                      <span
+                        data-loop
+                        className="size-1.5 animate-pulse rounded-full bg-success"
+                      />
+                      gate
+                    </span>
+                    {/* The gate itself flashes when it denies something */}
+                    {!reduce && latest.verdict === "deny" && (
+                      <m.span
+                        key={count}
+                        className="absolute inset-0 rounded-full ring-2 ring-red/70"
+                        initial={{ scale: 1, opacity: 0 }}
+                        animate={{ scale: [1, 1.35], opacity: [0, 0.9, 0] }}
+                        transition={{ delay: AT.gate, duration: 0.6 }}
+                      />
+                    )}
+                  </span>
+                  <span className="pl-3">tools · internet</span>
+                </div>
+
+                <ol className="relative mt-3 h-[17rem] overflow-hidden sm:h-[15rem]">
+                  {/* Gate line, with a slow scan running down it */}
+                  <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 overflow-hidden bg-foreground/12">
                     <span
                       data-loop
-                      className="size-1.5 animate-pulse rounded-full bg-success"
+                      className="absolute inset-0 animate-[gate-scan_2.4s_linear_infinite] bg-linear-to-b from-transparent via-foreground/50 to-transparent motion-reduce:hidden"
                     />
-                    gate
                   </span>
-                  {/* The gate itself flashes when it denies something */}
-                  {!reduce && latest.verdict === "deny" && (
-                    <m.span
-                      key={count}
-                      className="absolute inset-0 rounded-full ring-2 ring-red/70"
-                      initial={{ scale: 1, opacity: 0 }}
-                      animate={{ scale: [1, 1.35], opacity: [0, 0.9, 0] }}
-                      transition={{ delay: AT.gate, duration: 0.6 }}
-                    />
-                  )}
-                </span>
-                <span className="pl-3">tools · internet</span>
-              </div>
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {ids.map((id) => (
+                      <Packet key={id} id={id} still={reduce} />
+                    ))}
+                  </AnimatePresence>
+                </ol>
 
-              <ol className="relative mt-3 h-[17rem] overflow-hidden sm:h-[15rem]">
-                {/* Gate line, with a slow scan running down it */}
-                <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 overflow-hidden bg-foreground/12">
-                  <span
-                    data-loop
-                    className="absolute inset-0 animate-[gate-scan_2.4s_linear_infinite] bg-linear-to-b from-transparent via-foreground/50 to-transparent motion-reduce:hidden"
-                  />
-                </span>
-                <AnimatePresence initial={false} mode="popLayout">
-                  {ids.map((id) => (
-                    <Packet key={id} id={id} still={reduce} />
-                  ))}
-                </AnimatePresence>
-              </ol>
-
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-foreground/10 pt-3 font-mono text-[11px] text-muted-foreground sm:text-xs">
-                <span>
-                  calls checked <Count value={count} still={reduce} />
-                </span>
-                <span className="flex gap-4">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-foreground/10 pt-3 font-mono text-[11px] text-muted-foreground sm:text-xs">
                   <span>
-                    <span className="text-success">allowed</span>{" "}
-                    <Count value={totals.allow} still={reduce} />
+                    calls checked <Count value={count} still={reduce} />
                   </span>
-                  <span>
-                    <span className="text-foreground">held</span>{" "}
-                    <Count value={totals.hold} still={reduce} />
+                  <span className="flex gap-4">
+                    <span>
+                      <span className="text-success">allowed</span>{" "}
+                      <Count value={totals.allow} still={reduce} />
+                    </span>
+                    <span>
+                      <span className="text-foreground">held</span>{" "}
+                      <Count value={totals.hold} still={reduce} />
+                    </span>
+                    <span>
+                      <span className="text-red">denied</span>{" "}
+                      <Count value={totals.deny} still={reduce} />
+                    </span>
                   </span>
-                  <span>
-                    <span className="text-red">denied</span>{" "}
-                    <Count value={totals.deny} still={reduce} />
-                  </span>
-                </span>
+                </div>
               </div>
-            </div>
-          </LazyMotion>
-        </figure>
+            </LazyMotion>
+          </figure>
+        </div>
       </div>
     </section>
   )
@@ -314,7 +332,7 @@ function Packet({ id, still }: { id: number; still: boolean }) {
       </span>
 
       {/* The gate: verdict pops with a ring burst */}
-      <span className="relative z-10 justify-self-center rounded-full bg-white">
+      <span className="relative z-10 justify-self-center rounded-full bg-panel">
         <m.span
           initial={still ? false : { opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: still ? 1 : [0.6, 1.12, 1] }}
