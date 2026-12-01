@@ -1,10 +1,10 @@
-import { AccessProvider } from "@/components/landing/access"
 import { TileGrid } from "@/components/landing/bits"
 import { CallToAction } from "@/components/landing/cta"
 import { Footer } from "@/components/landing/footer"
 import { container } from "@/components/landing/glass"
 import { Header } from "@/components/landing/header"
 import { Hero } from "@/components/landing/hero"
+import { PageShell } from "@/components/landing/page-shell"
 import { Runtime } from "@/components/landing/runtime"
 import { Servers } from "@/components/landing/servers"
 import { Team } from "@/components/landing/team"
@@ -29,7 +29,7 @@ const integrations = [
 // hydrate on the client.
 export default function Page() {
   return (
-    <AccessProvider>
+    <PageShell>
       <div className="relative isolate flex min-h-svh flex-col">
         <a
           href="#main"
@@ -61,6 +61,6 @@ export default function Page() {
         </main>
         <Footer />
       </div>
-    </AccessProvider>
+    </PageShell>
   )
 }

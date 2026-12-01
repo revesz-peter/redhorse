@@ -1,5 +1,4 @@
 import { ThemeSwitch } from "@/components/theme"
-import { AccessButton } from "./access"
 import { container } from "./glass"
 
 const product = [
@@ -48,21 +47,9 @@ export function Footer() {
             <h2 className="text-sm text-muted-foreground">Get started</h2>
             <ul className="mt-3 grid justify-items-start gap-2">
               <li>
-                <AccessButton
-                  variant="link"
-                  className={`h-auto p-0 hover:no-underline ${link}`}
-                >
+                <a href="#waitlist" className={link}>
                   Join the waitlist
-                </AccessButton>
-              </li>
-              <li>
-                <AccessButton
-                  variant="link"
-                  intent="server"
-                  className={`h-auto p-0 hover:no-underline ${link}`}
-                >
-                  Reserve a server
-                </AccessButton>
+                </a>
               </li>
             </ul>
           </div>

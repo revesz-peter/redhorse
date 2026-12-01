@@ -5,12 +5,19 @@ import { useEffect, useState } from "react"
 import { XIcon } from "lucide-react"
 
 import { ThemeToggle } from "@/components/theme"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { useAccess } from "./access"
 import { container } from "./glass"
 
 // One uniform list, in page order. The wordmark scrolls back to the top.
+
+/** Waitlist buttons: back to the top, with the cursor in the hero email field. */
+function toSignup(e: React.MouseEvent) {
+  e.preventDefault()
+  window.scrollTo({ top: 0 })
+  history.replaceState(null, "", "/")
+  document.getElementById("hero-email")?.focus({ preventScroll: true })
+}
 const menu = [
   { href: "#runtime", label: "Runtime" },
   { href: "#wrath", label: "Wrath" },
@@ -22,7 +29,6 @@ const menu = [
  * pill right. A hairline appears once the page scrolls under it. Full-screen menu on small screens.
  */
 export function Header() {
-  const openAccess = useAccess()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -89,13 +95,16 @@ export function Header() {
 
         <div className="flex items-center gap-1.5">
           <ThemeToggle />
-          <Button
-            size="sm"
-            onClick={() => openAccess()}
-            className="ml-1 max-sm:hidden"
+          <Link
+            href="/"
+            onClick={toSignup}
+            className={buttonVariants({
+              size: "sm",
+              className: "ml-1 max-sm:hidden",
+            })}
           >
             Join the waitlist
-          </Button>
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -148,16 +157,19 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <Button
-              size="lg"
-              className="mt-8 w-full"
-              onClick={() => {
+            <Link
+              href="/"
+              onClick={(e) => {
                 setOpen(false)
-                openAccess()
+                toSignup(e)
               }}
+              className={buttonVariants({
+                size: "lg",
+                className: "mt-8 w-full",
+              })}
             >
               Join the waitlist
-            </Button>
+            </Link>
           </div>
         </div>
       )}

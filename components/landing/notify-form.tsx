@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useId } from "react"
 import { ArrowRightIcon, CheckIcon, LoaderCircleIcon } from "lucide-react"
 
 import { notifyMe, type NotifyState } from "@/app/actions"
@@ -12,8 +12,19 @@ import { glassClear, Holo } from "./glass"
 const initial: NotifyState = { status: "idle" }
 
 /** One-field waitlist signup. */
-export function NotifyForm({ className }: { className?: string }) {
+export function NotifyForm({
+  className,
+  inputId: fixedId,
+}: {
+  className?: string
+  /** Stable id for the email input, so other parts of the page can focus it. */
+  inputId?: string
+}) {
   const [state, action, pending] = useActionState(notifyMe, initial)
+  // The form appears twice on the page (hero and closing section), so ids are per instance.
+  const id = useId()
+  const inputId = fixedId ?? `${id}-email`
+  const errorId = `${id}-error`
 
   if (state.status === "success") {
     return (
@@ -30,10 +41,7 @@ export function NotifyForm({ className }: { className?: string }) {
           className="relative size-4 text-success"
           aria-hidden="true"
         />
-        <span className="relative">
-          You&apos;re on the waitlist. We&apos;ll write when it&apos;s your
-          turn.
-        </span>
+        <span className="relative">You&apos;re on the waitlist.</span>
       </p>
     )
   }
@@ -47,20 +55,18 @@ export function NotifyForm({ className }: { className?: string }) {
         )}
       >
         <Holo />
-        <label htmlFor="notify-email" className="sr-only">
+        <label htmlFor={inputId} className="sr-only">
           Email address
         </label>
         <Input
-          id="notify-email"
+          id={inputId}
           name="email"
           type="email"
           autoComplete="email"
           required
           placeholder="you@company.com"
           aria-invalid={state.status === "error" || undefined}
-          aria-describedby={
-            state.status === "error" ? "notify-error" : undefined
-          }
+          aria-describedby={state.status === "error" ? errorId : undefined}
           className="relative h-full flex-1 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
         />
         <Button
@@ -75,7 +81,7 @@ export function NotifyForm({ className }: { className?: string }) {
       </div>
       {state.status === "error" && (
         <p
-          id="notify-error"
+          id={errorId}
           role="alert"
           className="mt-2 text-left text-xs text-destructive"
         >

@@ -1,7 +1,6 @@
 import type { ReactNode } from "react"
-import { ArrowRightIcon, CheckIcon, CloudIcon, ServerIcon } from "lucide-react"
+import { CheckIcon, CloudIcon, ServerIcon } from "lucide-react"
 
-import { AccessButton } from "./access"
 import { Kicker, TwoTone } from "./bits"
 import { panel, tile } from "./glass"
 import { cn } from "@/lib/utils"
@@ -55,15 +54,9 @@ export function Servers({ map }: { map: ReactNode }) {
               </li>
             ))}
           </ul>
-          <div>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Same sandboxes, same security runtime, same audit log either way.
-            </p>
-            <AccessButton size="lg" intent="server" className="mt-6">
-              Reserve a server
-              <ArrowRightIcon data-icon="inline-end" />
-            </AccessButton>
-          </div>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Same sandboxes, same security runtime, same audit log either way.
+          </p>
         </div>
 
         {/* Dusk's dotted map with an example of the rent-a-server flow in the Redhorse UI */}

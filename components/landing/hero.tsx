@@ -47,7 +47,7 @@ export function Hero() {
 
           <AnimatedGroup delay={0.3} className="max-lg:order-2 lg:mt-9">
             <div className="w-full max-w-md">
-              <NotifyForm />
+              <NotifyForm inputId="hero-email" />
             </div>
           </AnimatedGroup>
         </div>

@@ -1,9 +1,13 @@
-import { AccessButton } from "./access"
+import { NotifyForm } from "./notify-form"
 
-/** Closing headline in regular weight, centred, with two actions. */
+/** Closing headline in regular weight, centred, with the waitlist email field. The header and footer link here. */
 export function CallToAction() {
   return (
-    <section aria-labelledby="cta-title" className="py-20 md:py-28">
+    <section
+      id="waitlist"
+      aria-labelledby="cta-title"
+      className="scroll-mt-20 py-20 md:py-28"
+    >
       <div className="mx-auto max-w-4xl reveal text-center">
         <h2
           id="cta-title"
@@ -13,14 +17,9 @@ export function CallToAction() {
           <span className="block text-foreground/45">Your command.</span>
         </h2>
         <p className="mt-5 text-sm text-muted-foreground">
-          The waitlist is open. We reply to every request within 24 hours.
+          The waitlist is open.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <AccessButton size="lg">Join the waitlist</AccessButton>
-          <AccessButton size="lg" variant="secondary" intent="server">
-            Reserve a server
-          </AccessButton>
-        </div>
+        <NotifyForm className="mx-auto mt-8 max-w-md" />
       </div>
     </section>
   )
